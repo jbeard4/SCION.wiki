@@ -22,7 +22,7 @@ SCION explicitly defines the order in which actions are executed when multiple t
 
 In SCION, the source state of a transition is also used to resolve conflicts when multiple transitions are activated, such that transitions originating from deeper in the state machine hierarchy have higher priority than their ancestors. This approach is similar to the notion of inheritance in Object-Oriented programming, in which a sub-class is able to override methods on the parent class, and I thus felt this notion would be most intuitive to developers. 
 
-Finally, I liked the idea of using !JavaScript, a general-purpose scripting language, as the action language in actions and guards of the state machine. This seemed well-aligned with the vision for SCION as being well-suited for developing user interfaces on the Web.
+Finally, I liked the idea of using JavaScript, a general-purpose scripting language, as the action language in actions and guards of the state machine. This seemed well-aligned with the vision for SCION as being well-suited for developing user interfaces on the Web.
 
 # Differences #
 
@@ -35,20 +35,21 @@ For the purposes of this paper, the terms "big-step"/"macrostep", and "small-ste
 In SCXML semantics, exactly one event can be sensed at a time; if multiple send actions are triggered in a single microstep, then each of those send actions will add their event to the inner event queue. At the end of each microstep, an event is dequeued from the internal event queue, and this event is sensed in the next microstep. This continues until there are no longer any transitions enabled.
 
 In "Big-Step Semantics", a set of events may be sensed in a single microstep. Four semantic choices are possible for this:
-	* Whole: a generated event
-		- is considered present from the beginning of the current macrostep, regardless of the microstep in which it has been generated; and
-		- persists until the end of the macrostep
-	* Remainder: a generated event: 
-		- is considered present in the intermediate snapshot after the microstep that generates it, and 
-		- persists during the remainder of the macrostep
-	* Next small-step: a generated event is present only for the next microstep
-	* Same: a generated event is present during the current microstep
+
+* Whole: a generated event
+	- is considered present from the beginning of the current macrostep, regardless of the microstep in which it has been generated; and
+	- persists until the end of the macrostep
+* Remainder: a generated event: 
+	- is considered present in the intermediate snapshot after the microstep that generates it, and 
+	- persists during the remainder of the macrostep
+* Next small-step: a generated event is present only for the next microstep
+* Same: a generated event is present during the current microstep
 
 I felt that the "next small-step" semantic choice would be most intuitive for developers. This means that if multiple send actions are fired in a single microstep, the events from both will be added to a *single event set*, potentially containing multiple individual events, which will be dequeued and sensed in the next microstep. This will continue until a macrostep occurs which does not enable any transitions.
 
 ### Sensing Events via Script ###
 
-Because a *set* of events can be sensed in a microstep, rather than a single active event, the scripting interface to events must likewise be revised. The `_event` object available to SCXML action code is instead called `_events`, and contains a !JavaScript array of event objects. Even though `_events` is exposed as an array, which is ordered, *the order of events in the array is arbitrary and not meaningful*. Individual events can be accessed by indexing into the array.
+Because a *set* of events can be sensed in a microstep, rather than a single active event, the scripting interface to events must likewise be revised. The `_event` object available to SCXML action code is instead called `_events`, and contains a JavaScript array of event objects. Even though `_events` is exposed as an array, which is ordered, *the order of events in the array is arbitrary and not meaningful*. Individual events can be accessed by indexing into the array.
 
 For convenience, and in order to provide a more familiar interface to SCXML developers, `_events[0]` is aliased to `_event`, which is also available to the scripting context.
 
@@ -154,20 +155,20 @@ The statechart begins in initial state `a`. Upon receiving event `t`, the statec
 
 "Memory protocol" refers to the question of how to obtain the value of a variable in the statechart datamodel when it is accessed in a JavaScript expression.
 
-In the "Algorithm for SCXML Interpretation", variables in the datamodel can be assigned via <assign> tags, or via !JavaScript assignment statements in action code. Assignment is performed synchronously, in the same microstep.
+In the "Algorithm for SCXML Interpretation", variables in the datamodel can be assigned via <assign> tags, or via JavaScript assignment statements in action code. Assignment is performed synchronously, in the same microstep.
 
 "Big-Step Semantics" describes two choices to assign values to variables in the statecharts datamodel:
 
 * "Big-step", where variables stay the same throughout the macrostep, and are updated at the end of the macrostep.
 * "Small-step", where variables stay the same throughout the microstep, and are updated at the end of the microstep.
 	
-Neither of these choices allow the kind of synchronous assignment that one finds in a typical procedural programming language. One consequence of this "double-buffering" of variables is additional overhead to the interpreter runtime, and more difficulty integrating these concepts with a general-purpose embedded scripting language. Furthermore, I feel that both of these choices are likely to be somewhat suprising and less intuitive to many web developers. Finally, the ability to enforce these semantics is limited in the browser environment (to my knowledge, there does not exist a general mechanism to sandbox arbitrary !JavaScript assignments in the browser environment, and thus the developers would be able to side-step Memory Protocol semantics simply by assigning to global variables that are not declared in the datamodel). 
+Neither of these choices allow the kind of synchronous assignment that one finds in a typical procedural programming language. One consequence of this "double-buffering" of variables is additional overhead to the interpreter runtime, and more difficulty integrating these concepts with a general-purpose embedded scripting language. Furthermore, I feel that both of these choices are likely to be somewhat suprising and less intuitive to many web developers. Finally, the ability to enforce these semantics is limited in the browser environment (to my knowledge, there does not exist a general mechanism to sandbox arbitrary JavaScript assignments in the browser environment, and thus the developers would be able to side-step Memory Protocol semantics simply by assigning to global variables that are not declared in the datamodel). 
 
 For that reason, SCION supports *both* synchronous assignment, such that assignment actions are detected in the same microstep, and optional "small-step" memory protocol semantics, in which assignment to variables in the datamodel are detected in the next microstep. This is managed as follows:
 
 * Assignment performed by the <assign> tag uses "next small-step" semantics.
-* In !JavaScript action code, !JavaScript assignment statements uses ordinary !JavaScript semantics to perform synchronous assignments to variables in the datamodel. This means that the datamodel will be updated immediately, after the statement executes, and these changes to the datamodel will be detectable in the same microstep. 
-* To use "next small-step" semantics in !JavaScript action code, a getter and setter API is provided: 
+* In JavaScript action code, JavaScript assignment statements uses ordinary JavaScript semantics to perform synchronous assignments to variables in the datamodel. This means that the datamodel will be updated immediately, after the statement executes, and these changes to the datamodel will be detectable in the same microstep. 
+* To use "next small-step" semantics in JavaScript action code, a getter and setter API is provided: 
 	* `setData(variableName,value)`
 	* `getData(variableName)`
 
@@ -276,7 +277,7 @@ The following is an example of the way synchronous assignment may be used in SCI
 </scxml>
 ```
 
-Like the first two examples, the statechart will begin in state `a`, variable `foo` will be initialized to value `0`, and upon receiving event `t`, the statechart will transition to state `b`. The !JavaScript statements in the script action will be executed, and `foo` will be updated synchronously. This means that the first !JavaScript statement, `foo = foo + 1;`, will assign the value `0 + 1 = 1` to variable `foo`. The second !JavaScript statement, `foo = foo - 1;`, will assign the value `1 - 1 = 0` to `foo`. The same would be repeated in the next microstep, in the default transition from state `b` to state `c`. Thus, `foo` would end with value `0`.
+Like the first two examples, the statechart will begin in state `a`, variable `foo` will be initialized to value `0`, and upon receiving event `t`, the statechart will transition to state `b`. The JavaScript statements in the script action will be executed, and `foo` will be updated synchronously. This means that the first JavaScript statement, `foo = foo + 1;`, will assign the value `0 + 1 = 1` to variable `foo`. The second JavaScript statement, `foo = foo - 1;`, will assign the value `1 - 1 = 0` to `foo`. The same would be repeated in the next microstep, in the default transition from state `b` to state `c`. Thus, `foo` would end with value `0`.
 
 The following is an example of how "next small-step" assignment semantics would work in a parallel state:
 
@@ -401,7 +402,7 @@ The following simplified example is from [here](http://jbeard4.github.com/SCION/
 ```
 
 In this example, functions `computeTDelta` and `translate` would be declared in the global scope.
-Datamodel variables `firstEvent`, `eventStamp`, and `tDelta`, as well as the event variable `_event`, would only be available as local variables in the restricted context in which action code is evaluated. Datamodel variables may be assign to directly, as is done in the !JavaScript statement `tDelta = computeTDelta(eventStamp,_event.data);`.
+Datamodel variables `firstEvent`, `eventStamp`, and `tDelta`, as well as the event variable `_event`, would only be available as local variables in the restricted context in which action code is evaluated. Datamodel variables may be assign to directly, as is done in the JavaScript statement `tDelta = computeTDelta(eventStamp,_event.data);`.
 
 # Where to learn more #
 
