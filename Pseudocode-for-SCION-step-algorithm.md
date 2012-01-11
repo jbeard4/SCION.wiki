@@ -1,4 +1,4 @@
-# Overview #
+# Pseudocode for SCION step algorithm #
 
 This document describes a canonical step algorithm which implements SCION's semantics. This is meant to provide a similar role to the "Algorithm for SCXML Interpretation" presented in the SCXML specification.
 
