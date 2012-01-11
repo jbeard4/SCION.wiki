@@ -143,6 +143,6 @@ SCION: First, uses Source-Child priority; if there are still conflicts, then use
 
 Like the "Algorithm for SCXML Interpretation" described in the SCXML specification, these semantic choices are realized in a general step algorithm. Where possible, the pseudocode is annotated to indicate where specific semantic choices have been made. 
 
-[Pseudocode for SCION step algorithm]
+[[Pseudocode for SCION step algorithm]]
 
 SCION provides implementations of this step algorithm in CoffeeScript and Python.
