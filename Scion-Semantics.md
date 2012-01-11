@@ -1,4 +1,4 @@
-# Overview #
+# Scion Semantics #
 
 The Statecharts semantics implemented by SCION is based on the paper ["Big-Step Semantics"](http://www.cs.uwaterloo.ca/~nday/Papers/uw-scs-tr-2009-05.pdf), by Shahram Esmaeilsabzali, Nancy A. Day, Joanne M. Atlee, and Jianwei Niu. This work attempts to categorize the semantic aspects of a number of Statecharts variants, and describe the space of possible semantic options for each of these aspects. SCION chooses a particular configuration of the available options for each of these semantic aspects. This document provides a summary description of each of these semantic aspects, as well as the semantic choice selected by SCION, and for comparison, where possible, the choice made by the "Algorithm for SCXML Interpretation" described in the SCXML draft specification. This document is not meant to stand on its own, but rather assumes the reader has read "Big-Step Semantics", which fully describes all semantic aspects and their associated options.
 
