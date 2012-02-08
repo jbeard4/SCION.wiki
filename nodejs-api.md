@@ -105,38 +105,38 @@ This is used in the toolchain to convert SCXML to a JavaScript object that can b
 
 An object encoding an unordered set of objects of type T:
 
-## method add(T x)
+### method add(T x)
 
 Adds an object of type T to set.
 
-## method remove(T x)
+### method remove(T x)
 
 Removes an object of type T to set.
 
-## method union(Set&lt;T&gt;) : Set&lt;T&gt;
+### method union(Set&lt;T&gt;) : Set&lt;T&gt;
 
 Computes the set union of the current set and the given set, and returns the current set. Note that this updates the current set in-place.
 
-## method difference(Set&lt;T&gt;)
+### method difference(Set&lt;T&gt;)
 
 Computes the set difference of the current set and the given set, and returns the current set. Note that this updates the current set in-place.
 
-## method contains(T x) : boolean
+### method contains(T x) : boolean
 
 Returns true if the current set contains x.
 
-## method iter() : Array&lt;T&gt;
+### method iter() : Array&lt;T&gt;
 
 Returns an Array representation of the current Set.
 
-## method isEmpty() : boolean
+### method isEmpty() : boolean
 
 Returns **true** if the current set is empty.
 
-## method equals(Set&lt;T&gt;) : boolean
+### method equals(Set&lt;T&gt;) : boolean
 
 Returns **true** if the current set is equal to the given set.
 
-## method toString() : String 
+### method toString() : String 
 
 Returns a string representation of the current set.
