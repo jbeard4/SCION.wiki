@@ -166,11 +166,14 @@ Neither of these choices allow the kind of synchronous assignment that one finds
 
 For that reason, SCION supports *both* synchronous assignment, such that assignment actions are detected in the same microstep, and optional "small-step" memory protocol semantics, in which assignment to variables in the datamodel are detected in the next microstep. This is managed as follows:
 
-* Assignment performed by the <assign> tag uses "next small-step" semantics.
 * In JavaScript action code, JavaScript assignment statements uses ordinary JavaScript semantics to perform synchronous assignments to variables in the datamodel. This means that the datamodel will be updated immediately, after the statement executes, and these changes to the datamodel will be detectable in the same microstep. 
-* To use "next small-step" semantics in JavaScript action code, a getter and setter API is provided: 
+
+* Assignment performed by the <assign> tag uses ordinary JavaScript semantics as well.
+
+* To use "next small-step" semantics, a getter and setter API is provided in JavaScript action code: 
 	* `setData(variableName,value)`
 	* `getData(variableName)`
+
 
 ### Examples ###
 
@@ -205,7 +208,7 @@ Consider the following example:
 </scxml>
 ```
 
-In this example, when the statechart is started, datamodel variable `foo` would be initialized to value `0`, and the statechart would begin in initial state `a`. Upon receiving event `t`, the transition actions would be executed in document order. Because the value of `foo` is only updated at the end of the microstep, the value of variable `foo` in the `expr` attribute of both assign actions in this transition will resolve to value `0`. Because, the assign action with expression `foo - 1` is executed after the assign action with expression `foo + 1`, at the end of the microstep `foo` will be assigned the value `foo - 1 = 0 - 1 = -1`. The statechart would end the microstep in state `b`. The next microstep would then begin, and the default transition to state `c` would then be taken. The same actions would be performed, and so at the end of the microstep, variable `foo` would be updated to value `foo - 1 = -1 - 1 = -2`. 
+In this example, when the statechart is started, datamodel variable `foo` would be initialized to value `0`, and the statechart would begin in initial state `a`. Upon receiving event `t`, the statechart will transition to state `b`, and the transition <assign> actions would be executed in document order. `foo` will be updated synchronously. This means that in the first <assign>, `foo + 1;`, will assign the value `0 + 1 = 1` to variable `foo`. In the second assign, `foo - 1;`, will assign the value `1 - 1 = 0` to `foo`. The same would be repeated in the next microstep, in the default transition from state `b` to state `c`. Thus, `foo` would end with value `0`.
 
 The above example is equivalent to the following:
 
@@ -223,8 +226,8 @@ The above example is equivalent to the following:
 	<state id="a">
 		<transition target="b" event="t">
 			<script>
-				setData('foo',getData('foo') + 1);
-				setData('foo',getData('foo') - 1);
+				foo = foo + 1;
+				foo = foo - 1;
 			</script>
 		</transition>
 	</state>
@@ -232,8 +235,8 @@ The above example is equivalent to the following:
 	<state id="b">
 		<transition target="c">
 			<script>
-				setData('foo',getData('foo') + 1);
-				setData('foo',getData('foo') - 1);
+				foo = foo + 1;
+				foo = foo - 1;
 			</script>
 		</transition>
 	</state>
@@ -242,7 +245,7 @@ The above example is equivalent to the following:
 </scxml>
 ```
 
-The following is an example of the way synchronous assignment may be used in SCION:
+The following is an example of the way "next small-step" assignment may be used in SCION:
 
 ``` html
 <scxml
@@ -258,8 +261,8 @@ The following is an example of the way synchronous assignment may be used in SCI
 	<state id="a">
 		<transition target="b" event="t">
 			<script>
-				foo = foo + 1;
-				foo = foo - 1;
+				setData('foo',getData('foo') + 1);
+				setData('foo',getData('foo') - 1);
 			</script>
 		</transition>
 	</state>
@@ -267,8 +270,8 @@ The following is an example of the way synchronous assignment may be used in SCI
 	<state id="b">
 		<transition target="c">
 			<script>
-				foo = foo + 1;
-				foo = foo - 1;
+				setData('foo',getData('foo') + 1);
+				setData('foo',getData('foo') - 1);
 			</script>
 		</transition>
 	</state>
@@ -277,11 +280,12 @@ The following is an example of the way synchronous assignment may be used in SCI
 </scxml>
 ```
 
-Like the first two examples, the statechart will begin in state `a`, variable `foo` will be initialized to value `0`, and upon receiving event `t`, the statechart will transition to state `b`. The JavaScript statements in the script action will be executed, and `foo` will be updated synchronously. This means that the first JavaScript statement, `foo = foo + 1;`, will assign the value `0 + 1 = 1` to variable `foo`. The second JavaScript statement, `foo = foo - 1;`, will assign the value `1 - 1 = 0` to `foo`. The same would be repeated in the next microstep, in the default transition from state `b` to state `c`. Thus, `foo` would end with value `0`.
+
+Like the first two examples, the statechart will begin in state `a`, variable `foo` will be initialized to value `0`, and upon receiving event `t`, the statechart will transition to state `b`. Because the value of `foo` is only updated at the end of the microstep, the value of variable `foo` in the `expr` attribute of both assign actions in this transition will resolve to value `0`. Because, the assign action with expression `foo - 1` is executed after the assign action with expression `foo + 1`, at the end of the microstep `foo` will be assigned the value `foo - 1 = 0 - 1 = -1`. The statechart would end the microstep in state `b`. The next microstep would then begin, and the default transition to state `c` would then be taken. The same actions would be performed, and so at the end of the microstep, variable `foo` would be updated to value `foo - 1 = -1 - 1 = -2`. 
 
 The following is an example of how "next small-step" assignment semantics would work in a parallel state:
 
-``` xml
+``` html
 <scxml
 	xmlns="http://www.w3.org/2005/07/scxml"
 	version="1.0"
@@ -295,13 +299,17 @@ The following is an example of how "next small-step" assignment semantics would 
 	<parallel id="a">
 		<state id="b">
 			<onexit>
-				<assign location="foo" expr="foo + 1"/>
+				<script>
+					setData('foo',getData('foo') + 1);
+				</script>
 			</onexit>
 		</state>
 
 		<state id="c">
 			<onexit>
-				<assign location="foo" expr="foo - 1"/>
+				<script>
+					setData('foo',getData('foo') - 1);
+				</script>
 			</onexit>
 		</state>
 
@@ -314,7 +322,7 @@ The following is an example of how "next small-step" assignment semantics would 
 </scxml>
 ```
 
-In this example, the state machine would begin in parallel state `a` and basic states `b` and `c`, and variable `foo` would be initialized to value `0`. Upon receiving event `t`, the statechart would transition to state `d`. This would trigger the onexit assign actions of both states `b` and `c`. These assign actions would be executed in document order, which means that the assign action originating in state `b` would be executed before that originating in state `c`. Expression `foo - 1` is thus evaluated after `foo + 1`. Because these assignments take place within the same small step, `foo - 1` will resolve `foo` to have the value it had at the beginning of the microstep, which is value `0`. Thus, `foo` would be assigned `foo - 1 = 0 - 1 = -1` for the next microstep.
+In this example, the state machine would begin in parallel state `a` and basic states `b` and `c`, and variable `foo` would be initialized to value `0`. Upon receiving event `t`, the statechart would transition to state `d`. This would trigger the onexit assign actions of both states `b` and `c`. These script actions would be executed in document order, which means that the assign action originating in state `b` would be executed before that originating in state `c`. Expression `foo - 1` is thus evaluated after `foo + 1`. Because these assignments take place within the same small step, `foo - 1` will resolve `foo` to have the value it had at the beginning of the microstep, which is value `0`. Thus, `foo` would be assigned `foo - 1 = 0 - 1 = -1` for the next microstep.
 
 ## Script evaluation scope ##
 
