@@ -208,7 +208,7 @@ Consider the following example:
 </scxml>
 ```
 
-In this example, when the statechart is started, datamodel variable `foo` would be initialized to value `0`, and the statechart would begin in initial state `a`. Upon receiving event `t`, the statechart will transition to state `b`, and the transition `<assign>` actions would be executed in document order. `foo` will be updated synchronously. This means that in the first `<assign>`, `foo + 1;`, will assign the value `0 + 1 = 1` to variable `foo`. In the second assign, `foo - 1;`, will assign the value `1 - 1 = 0` to `foo`. The same would be repeated in the next microstep, in the default transition from state `b` to state `c`. Thus, `foo` would end with value `0`.
+In this example, when the statechart is started, datamodel variable `foo` would be initialized to value `0`, and the statechart would begin in initial state `a`. Upon receiving event `t`, the statechart will transition to state `b`, and the transition `<assign>` actions would be executed in document order. `foo` will be updated synchronously. This means that in the first `<assign>`, `foo + 1`, will assign the value `0 + 1 = 1` to variable `foo`. In the second assign, `foo - 1`, will assign the value `1 - 1 = 0` to `foo`. The same would be repeated in the next microstep, in the default transition from state `b` to state `c`. Thus, `foo` would end with value `0`.
 
 The above example is equivalent to the following:
 
