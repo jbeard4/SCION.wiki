@@ -2,6 +2,6 @@ I started the SCION project as the third major iteration in an effort to create 
 
 Right now, I'm still working on my master thesis, but believe SCION is ready for general use. 
 
-My thanks go out to everyone who has supported me in this endeavour.
+My thanks go out to everyone who has supported me in this endeavor.
 
-- Jacob Beard
+    Jacob Beard
