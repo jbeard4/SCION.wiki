@@ -328,7 +328,7 @@ In this example, the state machine would begin in parallel state `a` and basic s
 
 The scope in which action code is executed is not explicitly specified in the "Algorithm for SCXML Interpretation".
 
-In SCION, top-level script elements (those that are children of the root <scxml> element) are evaluated in the global scope. In this way, global variables, including functions, may be defined by the SCXML model, which are available to all action code that will be executed, as well as any other code that shares the same global scope.
+In SCION, top-level script elements (those that are children of the root <scxml> element) are evaluated in a scope which is local each SCXML document instance. In this way local variables, including functions, may be defined by the SCXML model, which are visible to all action code that will be executed.
 
 All other action code is evaluated in a restricted scope. Local variables `getData`, `setData`, `_events`, `_event`, and `In`, as defined in this document and the SCXML specification, are available as local variables to the evaluating script context. Furthermore, datamodel variables are available as local variables, so that they can be assigned to directly, without declaring global variables.
 
