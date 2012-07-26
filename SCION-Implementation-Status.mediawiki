@@ -1,4 +1,3 @@
-
 The following table attempts to rate SCION's level of conformance to the features described in the SCXML draft specification.
 
 <table>
@@ -63,28 +62,28 @@ The following table attempts to rate SCION's level of conformance to the feature
 		</tr>
 		<tr>
 			<td>if</td>
-			<td>&#x2717;</td>	
+			<td>&#x2713;</td>	
 			<td>	</td>	
 		</tr>
 		<tr>
 			<td>elseif</td>
-			<td>&#x2717;</td>	
+			<td>&#x2713;</td>	
 			<td>	</td>	
 		</tr>
 		<tr>
 			<td>else</td>
-			<td>&#x2717;</td>	
+			<td>&#x2713;</td>	
 			<td>	</td>	
 		</tr>
 		<tr>
 			<td>foreach</td>
-			<td>&#x2717;</td>	
+			<td>&#x2713;</td>	
 			<td>	</td>	
 		</tr>
 		<tr>
 			<td>log</td>
 			<td>&#x2713;</td>	
-			<td>Uses console.log API</td>	
+			<td>Uses console.log API by default. Can be overridden with a custom function using the "log" option.</td>	
 		</tr>
 
 		<tr> <th colspan="3">  Data Model and Data Manipulation  </th> </tr>
@@ -96,8 +95,8 @@ The following table attempts to rate SCION's level of conformance to the feature
 		</tr>
 		<tr>
 			<td>data</td>
-			<td>~</td>	
-			<td>@src is not supported</td>	
+			<td>&#x2713;</td>	
+			<td></td>	
 		</tr>
 		<tr>
 			<td>assign</td>
