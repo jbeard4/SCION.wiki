@@ -7,7 +7,7 @@ Concepts
 
 SCION has built-in support for the tags described as [Executable Content](http://www.w3.org/TR/scxml/#executable) in the SCXML specification.
 
-It is also possible to add support for [custom action tags](http://www.w3.org/TR/scxml/#custom_action), as described in the SCXML specification. Custom actions allow arbitrary code to be executed when states are entered, exited, or transitions are taken. This code has access to the SCXML datamodel. SCION also provides programmatic access to built-in action tags.
+It is also possible to add support for [custom action tags](http://www.w3.org/TR/scxml/#custom_action), as described in the SCXML specification. Custom actions allow arbitrary code to be executed when states are entered, exited, or transitions are taken. This code has access to the SCXML datamodel, as well as [programmatic access to built-in action tags](https://github.com/jbeard4/SCION/wiki/Action-Tag-Scripting-API).
 
 Implementation in SCION
 -----------------------
