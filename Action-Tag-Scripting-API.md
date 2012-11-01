@@ -3,19 +3,19 @@ This document describes features of SCION that are not part of the SCXML specifi
 **Note that this document refers to APIs which are valid for SCION v0.0.10, but which may change in a future release.**
 
 Concepts
---------
+========
 
 SCION has built-in support for the tags described as [Executable Content](http://www.w3.org/TR/scxml/#executable) in the SCXML specification.
 
 The functionality provided by these tags can also be accessed programmatically via JavaScript in a `<script>` tag, or in any SCXML JavaScript expression. This can be useful if, for example, you have already described your executable content in JavaScript, but wish to, for example, send an event using SCXML `<send>`. 
 
 API
----
+===
 
 Note that all of the following code samples should be correct, but have not been explicitly tested.
 
 assign
-======
+------
 
 You can assign to elements in the SCXML datamodel directly using JavaScript assignment expressions. This works pretty much as you would expect, for example:
 
@@ -37,12 +37,12 @@ You can assign to elements in the SCXML datamodel directly using JavaScript assi
 ```
 
 if, elseif, else
-================
+----------------
 
 Just use regular JavaScript `if`, `elseif`, `else` statements.
 
 foreach
-=======
+-------
 
 Just use regular JavaScript functional array methods, e.g.
 
@@ -65,26 +65,26 @@ Just use regular JavaScript functional array methods, e.g.
 ```
 
 log
-===
+---
 
 `$log(s : String)`
 
 By default this will delegate to `console.log`. If your environment supports `console.log`, you can simply invoke this directly.
 
 raise
-=====
+-----
 
 `$raise(eventName : String)`
 
 Note that `$raise` is not exposed in top-level `<script>` tags, which is to say, the `$raise` function in not a local variable in `<script>` tags which are children of the root `<scxml>` element. Instead, `$raise` is available in entry, exit, and transition actions.
 
 cancel
-======
+------
 
 `$cancel(sendid : Number)`
 
 send
-====
+----
 
 ```javascript
 $send(event : Event [, options : SendOptions])
