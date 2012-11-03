@@ -10,7 +10,7 @@ SCION currently has bindings for [Python](https://github.com/jbeard4/pySCION), [
 Platform API
 ============
 
-**The SCION Platform API described in this document is extremely specific to the SCION v0.0.10 release. It will likely change in future releases.**
+**The SCION Platform API described in this document is specific to the SCION v0.0.10 release. It will likely change in future releases.**
 
 The following JavaScript object describes stubs for the SCION Platform API. 
 
