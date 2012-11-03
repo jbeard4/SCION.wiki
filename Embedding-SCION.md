@@ -12,7 +12,10 @@ Platform API
 
 **The SCION Platform API described in this document is specific to the SCION v0.0.10 release. It will likely change in future releases.**
 
-The following JavaScript object describes stubs for the SCION Platform API. 
+The following JavaScript object describes stubs for the SCION Platform API. These functions are described in detail below.
+
+This object needs to be provided by the embedding environment. SCION expects to find this object at `scion.ext.platformModule.platform`.
+
 
 ```javascript
 {
@@ -21,7 +24,7 @@ The following JavaScript object describes stubs for the SCION Platform API.
 
     parseDocumentFromString : function(str){},
 
-    getDocumentFromFilesystem : function(url,cb){},
+    getDocumentFromFilesystem : function(path,cb){},
 
     getResourceFromUrl : function(url,cb){},
 
@@ -79,7 +82,139 @@ The following JavaScript object describes stubs for the SCION Platform API.
 }
 ```
 
-This object needs to be provided by the embedding environment.
+getDocumentFromUrl : function(url,cb){}
+---------------------------------------
+
+Get an XML document from a URL `url` and invoke the callback `cb`, which has the signature `function(err : Error, doc : Document){}`.
+
+parseDocumentFromString : function(str){}
+-----------------------------------------
+
+Parse an XML document from string `str`, and return the parsed document.
+
+getDocumentFromFilesystem : function(path,cb){}
+----------------------------------------------
+
+Parse an XML document from `path`, a string representing a path on the filesystem. The parsed document is passed to the callback `cb`, which has the signature `function(err : Error, doc : Document){}`.
+
+getResourceFromUrl : function(url,cb){}
+---------------------------------------
+
+Get a resource from a `url`, which may be an 'http:' URL, or filesystem path, and pass it to the callback `cb` as a string. Callback `cb` has the signature `function(err : Error, str : String){}`.
+
+Internally, this is used to resolve SCXML `<script src=""/>` tags.
+
+postDataToUrl : function(url,data,cb){}
+---------------------------------------
+
+setTimeout : function(cb,timeout){}
+-----------------------------------
+
+This function usually delegates to the setTimeout function in the [browser](https://developer.mozilla.org/en-US/docs/DOM/window.setTimeout) or in [node.js](http://nodejs.org/api/all.html#all_settimeout_cb_ms). It is intended for environments driven by a main event loop, but can be implemented using threads as well. In this case `scxml.gen` should be synchronized.
+
+Internally, this is used by SCION to implement SCXML `send/@delay`.
+
+clearTimeout : function(timeoutId){}
+------------------------------------
+
+
+This function usually delegates to the cleartimeout function in the [browser](https://developer.mozilla.org/en-US/docs/DOM/window.clearTimeout) or in [node.js](http://nodejs.org/api/all.html#all_cleartimeout_t). 
+
+Internally, it is used by SCION to implement SCXML `cancel`.
+
+log : function(){}
+------------------
+
+Accepts a variable number of string arguments and passes them to a platform-specific logging function.
+
+Internally, this is used by SCION to implement SCXML `log`.
+
+eval : function(content,name){}
+-------------------------------
+
+`eval` evaluates String `content`. `name` is an optional string argument representing a file name. This is is used to generate stack traces.
+
+Internally, SCION uses lightweight [code generation](https://github.com/jbeard4/SCION/wiki/Custom-Action-Tags) to impelment actions. `eval` is used evaluate generated action code.
+
+path.join : function(path1,path2){}
+-----------------------------------
+
+Join two paths, using a platform-specific path separator.
+
+path.dirname : function(path){}
+-------------------------------
+
+Given a filesystem path, return the directory name corresponding to that path. 
+
+path.basename : function(path,ext){}
+------------------------------------
+
+Given a filesystem `path`, return the filename. Optionally, return the filesystem without the extension `ext`.
+
+path.extname : function(path){}
+-------------------------------
+
+Given a filesystem `path` return extension of the filename.
+
+url.getPathFromUrl : function(url){}
+------------------------------------
+
+Given a URL, return the pathname.
+
+url.changeUrlPath : function(url,newPath){}
+------------------------------------------
+
+Given a URL, change the path of the URL to newPath, and return the new URL.
+
+dom.getChildren : function(node){}
+----------------------------------
+
+Return the children of the DOM `node` as a JavaScript array.
+
+dom.localName : function(node){}
+--------------------------------
+
+Return the local name (or tag name) of the DOM `node`.
+
+dom.getAttribute : function(node,attribute){}
+---------------------------------------------
+
+Return the attribute value of the attribute `attribute` on the given DOM `node`.
+
+dom.hasAttribute : function(node,attribute){}
+---------------------------------------------
+
+Return a boolean value indicating whether the node `node` has the attribute `attribute`.
+
+dom.namespaceURI : function(node){}
+-----------------------------------
+
+Return the namespace URI of the given DOM `node`.
+
+dom.createElementNS : function(doc,ns,localName){}
+--------------------------------------------------
+
+Create an element, given the DOM document `doc`, the namesapce `ns`, and the local name `localName`.
+
+dom.setAttribute : function(node,name,value){}
+----------------------------------------------
+
+Set the attribute `name` to value `value` on the given DOM `node`.
+
+dom.appendChild : function(parent,child){}
+------------------------------------------
+
+Append DOM node `child` to the children of DOM node `parent`.
+
+dom.textContent : function(node,txt){}
+--------------------------------------
+
+Set the text content `txt` of the DOM `node`.
+
+dom.getElementChildren : function(node){}
+-----------------------------------------
+
+Return the element children of the DOM `node` as an array.
 
 pySCION Case Study
 ==================
