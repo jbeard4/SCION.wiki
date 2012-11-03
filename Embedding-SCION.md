@@ -14,8 +14,6 @@ Platform API
 
 The following JavaScript object describes stubs for the SCION Platform API. 
 
-//TODO: tomorrow, fill this in
-
 ```javascript
 {
 
