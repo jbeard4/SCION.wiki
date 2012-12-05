@@ -1,5 +1,4 @@
-
-This document describes a proposed new feature for SCION: the ability to extract a JSON-serializable object representing the state of a running state machine instance, such that it can be stored in a database, and deserialized into a running state machine instance at a later time. Note that the code in this document should be regarded as helpful pseudocode suggestions, and not as working code, as it has not been tested.
+This document describes a proposed new feature for SCION: the ability to extract a JSON-serializable object representing the state of a running state machine instance, such that it can be stored in a database, and deserialized into a running state machine instance at a later time. All of the changes on this page entail modification of a single module, [SCXML.js](https://github.com/jbeard4/SCION/blob/master/lib/core/scxml/SCXML.js). Note that the code in this document should be regarded as helpful pseudocode suggestions, and not as working code, as it has not been tested.
 
 Three things capture the current ***snapshot*** of a running SCION interpreter:
 
