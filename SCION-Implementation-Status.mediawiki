@@ -21,7 +21,7 @@ The following table attempts to rate SCION's level of conformance to the feature
 		<tr>
 			<td>transition</td>
 			<td>&#x2713;</td>	
-			<td>@internal not supported</td>
+			<td></td>
 		</tr>
 		<tr>
 			<td>parallel</td>
