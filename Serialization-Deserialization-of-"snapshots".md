@@ -6,7 +6,7 @@ Three things capture the current ***snapshot*** of a running SCION interpreter:
 * history state values (the states the state machine was in last time it was in the parent of a history state)
 * the datamodel
 
-Note that this assumes that the method to serialize a scion.SCXML instance is not called when the interpreter is executing a big-step (e.g. after `scion.SCXML.prototype.gen` is called, and before the call to `gen` returns). If the serialization method is called during the execution of a big-step, then the inner event queue must also be saved. I do not expect this to be a common however, and therefore I believe it would be better to only support serialization when the interpreter is not executing a big-step.
+Note that this assumes that the method to serialize a scion.SCXML instance is not called when the interpreter is executing a big-step (e.g. after `scion.SCXML.prototype.gen` is called, and before the call to `gen` returns). If the serialization method is called during the execution of a big-step, then the inner event queue must also be saved. I do not expect this to be a common requirement however, and therefore I believe it would be better to only support serialization when the interpreter is not executing a big-step.
 
 # Public SCION API
 
