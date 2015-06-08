@@ -49,7 +49,7 @@ completes.
 
 
 ```javascript
-register.customActionTags({
+scxml.registerCustomActionTags({
   namespace : {
     tagName : function template(action){
     }
@@ -60,7 +60,7 @@ register.customActionTags({
 For example, the HTTP GET example would look like:
 
 ```javascript
-register.customActionTags({
+scxml.registerCustomActionTags({
    "http://foo.bar/" : {
     "get" : function (action) {
         return "http.get(" + JSON.stringify(action.url) + ",function(res){" +
