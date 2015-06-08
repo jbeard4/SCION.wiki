@@ -98,7 +98,7 @@ It also contains an attribute for each attribute key-value pair from the source 
 
 ### Referencing the datamodel
 
-Consider an extension to the above example. Where the URL for the GET is
+Consider an extension to the above example where the URL for the GET is
 dynamic. The `<get>` tag would need to reference the datamodel via a `urlexpr`
 attribute:
 
