@@ -110,7 +110,7 @@ attribute:
   datamodel="ecmascript" 
   version="1.0">
   <datamodel>
-    <data id="foo" expr="http://google.com"/>
+    <data id="foo" expr="'http://google.com'"/>
   </datamodel>
   <state id="fetching">
     <ext:get urlexpr="foo"/>
