@@ -141,7 +141,7 @@ This would generate in the action code the following:
 
 ```javascript
     function $get_line_8_column_40(_event){
-        http.get(urlexpr,function(res){
+        http.get(foo, function(res){
           this.send(res.statusCode === 200 ? 'response.success' : 'response.failure', res);
         }.bind(this));
     }
