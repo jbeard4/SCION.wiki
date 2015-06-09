@@ -125,7 +125,7 @@ attribute:
 For example, the HTTP GET example would look like:
 
 ```javascript
-register.customActionTags({
+scxml.registerCustomActionTags({
    "http://foo.bar/" : {
     "get" : function (action) {
         return "http.get(" + (action.url ? JSON.stringify(action.url) : action.urlexpr) + ",function(res){" +
