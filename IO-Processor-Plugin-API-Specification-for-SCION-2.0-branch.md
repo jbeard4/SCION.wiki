@@ -55,11 +55,7 @@ Where process.env.HOST might be `"http://example.com/scxml-http/"`.
  
 ### Considerations
 
-, when SCION model in initialized. 
-This function does not provide access to SCXML datamodel.
-
-`sessionid` is of type string. 
-
+This function would not provide access to SCXML datamodel.
 
 ## function doSend
 
