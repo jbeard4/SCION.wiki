@@ -4,7 +4,7 @@ This is described in the SCXML specification:
 
 # SCION Plugin API
 
-```
+```javascript
 scxml.registerIOProcessor({
   "http://foo.bar/#MyCustomProcessor" : {
     generateOriginUri : function(sessionid){
