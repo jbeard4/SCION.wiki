@@ -2,11 +2,13 @@ This document proposes a plugin API for SCION.
 
 In SCXML the following tags allow platform-specific extensions:
 
-  1. Custom send type (`send/@type`)
+  1. Custom io processor (`send/@type`)
   2. Custom invoke type (`invoke/@type`)
   3. Custom action tags
 
 This document describes an API for registering custom action tags on SCION. 
+
+The API for registering custom io processor is [here](https://github.com/jbeard4/SCION/wiki/IO-Processor-Plugin-API-Specification-for-SCION-2.0-branch).
 
 # Custom Action Tags
 
