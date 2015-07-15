@@ -21,7 +21,7 @@ Used to populate the io processor's location in built-in variable `_ioprocessors
 
 This function would be called on session instantiation.
 
-This is the example from the SCXML specification:
+This is the example `_ioprocessors` value from the SCXML specification:
 
 ```json
   "_ioprocessors" : {
