@@ -33,7 +33,7 @@ This is the example `_ioprocessors` value from the SCXML specification:
   "_ioprocessors" : {
     "http://www.w3.org/TR/scxml/#BasicHTTPEventProcessor" : {
         "location" : "http://example.com/scxml-http/12345"
-    }
+    },
     "http://www.w3.org/TR/scxml/#SCXMLEventProcessor" :  {
       "location" : "http://example.com/scxml-http/23456"
     }
