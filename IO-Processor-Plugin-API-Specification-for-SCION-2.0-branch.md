@@ -2,7 +2,7 @@ This specification describes an API for registering custom SCXML IO processors
 
 This is described in the SCXML specification:
 
-# SCION Plugin API
+# Plugin API
 
 ```javascript
 scxml.registerIOProcessor({
