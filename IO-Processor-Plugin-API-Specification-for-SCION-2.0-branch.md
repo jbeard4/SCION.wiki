@@ -1,4 +1,4 @@
-This specification describes an API for registering custom SCXML IO processors
+This specification describes an API for registering custom SCXML IO processors on SCION.
 
 This is described in the SCXML specification:
 
