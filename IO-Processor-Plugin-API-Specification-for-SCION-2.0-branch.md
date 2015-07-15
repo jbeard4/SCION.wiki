@@ -90,27 +90,27 @@ This corresponds to the follow JavaScript object, in JSON schema:
 
 ```json
 {
-  type : "object",
-  properties : {
-    name : {
+  "type" : "object",
+  "properties" : {
+    "name" : {
       "type" : "string"
     },
-    type : {
+    "type" : {
       "type" : "string"
     },
-    sendid : {
+    "sendid" : {
       "type" : "string"
     },
-    origin : {
+    "origin" : {
       "type" : "string"
     },
-    origintype : {
+    "origintype" : {
       "type" : "string"
     },
-    invokeid : {
+    "invokeid" : {
       "type" : "string"
     },
-    data : {
+    "data" : {
       "type" : "object"
     }
   }
