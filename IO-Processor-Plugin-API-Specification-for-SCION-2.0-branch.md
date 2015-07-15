@@ -2,6 +2,12 @@ This specification describes an API for registering custom SCXML IO processors o
 
 This is described in the SCXML specification:
 
+> The SCXML Processor must bind the variable _ioprocessors to a set of values, one for each Event I/O Processor that 
+> it supports. The syntax to access it depends on the data model. See B Data Models for details. The nature of the 
+> values associated with the individual Event I/O Processors depends on the Event I/O Processor in question. See C 
+> Event I/O Processors for details. The Processor must keep the variable bound to this set of values until the 
+> session terminates.
+
 # Plugin API
 
 ```javascript
