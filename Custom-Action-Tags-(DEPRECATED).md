@@ -1,6 +1,6 @@
 This document describes the SCION API for defining custom tags.
 
-**This document refers to APIs which are valid for SCION v0.0.10, but which may change in a future release**
+**This document refers to APIs which are valid for SCION v0.0.10, and no longer applies to the current SCION release**
 
 Concepts
 --------
