@@ -238,8 +238,9 @@ interpreter is stepping, to add the error event to the inner queue. This means
 that `_raise` must not be called inside an async callback, like on the callback
 to _doSend above.
 
-`this._interpreter.gen` must not be called while the interpreter is 
-stepping (called recursively), to add the error event to the outer queue. 
+`this._interpreter.gen` can be used to add the error event to the outer queue. 
+`gen` must not be called while the interpreter is 
+stepping (called recursively). 
 `this._interpreter.gen` could be safely called in the callback to _doSend
-above. In general, calling `this._interpreter.gen` inside of setTimeout is the
-safest approach.
+above. Alternatvely, `this._interpreter.gen` could be called with setTimeout.
+This is the safest approach. 
