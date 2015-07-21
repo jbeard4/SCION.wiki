@@ -139,12 +139,10 @@ The HTTPBasicEventProcessor could be implemented as follows.
 
 The SCXML specification describes the following special targets: 
 
-```
-#_internal. If the target is the special term '#_internal', the Processor must add the event to the internal event queue of the sending session.
-#_scxml_sessionid. If the target is the special term '#_scxml_sessionid', where sessionid is the id of an SCXML session that is accessible to the Processor, the Processor must add the event to the external queue of that session. The set of SCXML sessions that are accessible to a given SCXML Processor is platform-dependent.
-#_parent. If the target is the special term '#_parent', the Processor must add the event to the external event queue of the SCXML session that invoked the sending session, if there is one. See 6.4 <invoke> for details.
-#_invokeid. If the target is the special term '#_invokeid', where invokeid is the invokeid of an SCXML session that the sending session has created by <invoke>, the Processor must add the event to the external queue of that session. See 6.4 <invoke> for details.
-```
+  * #_internal. If the target is the special term '#_internal', the Processor must add the event to the internal event queue of the sending session.
+  * #_scxml_sessionid. If the target is the special term '#_scxml_sessionid', where sessionid is the id of an SCXML session that is accessible to the Processor, the Processor must add the event to the external queue of that session. The set of SCXML sessions that are accessible to a given SCXML Processor is platform-dependent.
+  * #_parent. If the target is the special term '#_parent', the Processor must add the event to the external event queue of the SCXML session that invoked the sending session, if there is one. See 6.4 <invoke> for details.
+  * #_invokeid. If the target is the special term '#_invokeid', where invokeid is the invokeid of an SCXML session that the sending session has created by <invoke>, the Processor must add the event to the external queue of that session. See 6.4 <invoke> for details.
 
 Ignoring `_invokeid` and `_parent` for now, as both require working `<invoke>` implementation and are out-of-scope for this document.
 
