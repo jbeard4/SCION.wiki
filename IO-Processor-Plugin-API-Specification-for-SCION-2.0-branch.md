@@ -217,7 +217,7 @@ scxml.registerIOProcessor({
 });
 ```
 
-# Handling runtime errors
+## Handling runtime errors
 
 It is the responsibility of the plugin author to catch and handle runtime
 errors in plugin code.
