@@ -194,7 +194,7 @@ scxml.registerIOProcessor({
       if(!event.target){
         targetUrl = _event.origin;
       }else if(event.target === '_#internal'){
-        return this._interpreter._raise(event);
+        return this._interpreter.raise(event);
       }else if(scxmlSessionMatch){
         var targetSessionid = scxmlSessionMatch[1]; 
         targetUrl = process.env.HOST + '/' + targetSessionid;
@@ -242,16 +242,16 @@ callback functions. For that reason, it is the responsibility of the plugin
 author to catch and handle runtime errors in plugin code.
 
 The plugin author should add the runtime error to the inner or outer queue
-using either `this._interpreter._raise`, or `this._interpreter.gen`.
+using either `this._interpreter.raise`, or `this._interpreter.gen`.
 
-`this._interpreter._raise` can be safely called only while the
+`this._interpreter.raise` can be safely called only while the
 interpreter is stepping, to add the error event to the inner queue. This means
-that `_raise` must not be called inside an async callback, like on the callback
+that `raise` must not be called inside an async callback, like on the callback
 to _doSend above.
 
 `this._interpreter.gen` can be used to add the error event to the outer queue. 
 `gen` must not be called while the interpreter is 
 stepping (called recursively). 
 `this._interpreter.gen` could be safely called in the callback to _doSend
-above. Alternatvely, `this._interpreter.gen` could be called with setTimeout.
-This is the safest approach. 
+above. Alternatvely, `this._interpreter.gen` could be called with setTimeout,
+or `process.nextTick` for Node.js environments. This is the safest approach. 
