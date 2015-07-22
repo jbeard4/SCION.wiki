@@ -20,7 +20,12 @@ scxml.registerIOProcessor({
     doSend : function(_event, sendOptions, customAttributes){
     },
     customAttributes : [
-      [namespaceuri, attrname, expected-datatype],...
+      {
+        namespaceUri : namespaceuri
+        localName : attrname,
+        expectedDatatype : type
+      },
+      //...
     ]
   }
 });
@@ -150,12 +155,18 @@ Values of custom attributes derived from parameter `customAttributes` of registe
 
 ```json
 {
-  "{namespace}localName" : value
+  namespace : {
+    localName : value
+  }
 }
 ```
 
 In the case where localName terminates with string 'expr', the attribute value will be evaluated
 as an expression. Otherwise, the value will be a string equal to the attribute value.
+
+customAttributes parameter to doSend will always be defined, even if customAttributes
+kwArg to registerIOProcessor is an empty array, null or undefind. The default value
+of customAttributes is an object without properties. 
 
 ### Example
 
