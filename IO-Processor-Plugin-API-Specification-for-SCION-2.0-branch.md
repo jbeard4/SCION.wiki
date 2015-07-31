@@ -35,6 +35,19 @@ scxml.registerIOProcessor({
 
 Used to register a list of custom attributes that will be parsed from the
 send tag and passed into the `doSend` function as parameter `customAttributes`.
+This parameter is optional.
+
+### Properties
+
+* Property `localName`, required.
+* Property `namespaceUri`, required.
+* Property `expectedDatatype`, optional, defaults to `string`. Other valid data types are derived from the [JSON Schema primitive types specification](http://json-schema.org/latest/json-schema-core.html#anchor8): array, boolean, integer, number, null, object, string. 
+
+If custom attribute value does not match `expectedDatatype`, an `error.communication` event is raised on the internal queue.
+
+### Unregistered attributes
+
+If SCION encounters an attribute on `<send>` that has not been registered on `customAttributes`, then it is ignored.
 
 ## function generateOriginUri
 
