@@ -43,7 +43,7 @@ This parameter is optional.
 * Property `namespaceUri`, required.
 * Property `expectedDatatype`, optional, defaults to `string`. Other valid data types are derived from the [JSON Schema primitive types specification](http://json-schema.org/latest/json-schema-core.html#anchor8): array, boolean, integer, number, null, object, string. 
 
-If custom attribute value does not match `expectedDatatype`, an `error.communication` event is raised on the internal queue.
+If custom attribute value does not match `expectedDatatype`, an `error.execution` event is raised on the internal queue.
 
 ### Unregistered attributes
 
