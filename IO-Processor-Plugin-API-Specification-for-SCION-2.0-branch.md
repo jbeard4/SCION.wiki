@@ -63,7 +63,7 @@ The HTTPBasicEventProcessor might be implemented as follows:
 scxml.registerIOProcessor({
   "http://www.w3.org/TR/scxml/#BasicHTTPEventProcessor" : {
     generateOriginUri : function(sessionid){
-      return process.env.HOST + ‘/‘ + _sessionid;
+      return process.env.HOST + '/' + _sessionid;
     },
     doSend : function(_event, sendOptions, customAttributes){
       //...
