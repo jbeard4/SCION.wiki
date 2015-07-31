@@ -165,7 +165,7 @@ In the case where localName terminates with string 'expr', the attribute value w
 as an expression. Otherwise, the value will be a string equal to the attribute value.
 
 customAttributes parameter to doSend will always be defined, even if customAttributes
-kwArg to registerIOProcessor is an empty array, null or undefind. The default value
+kwArg to registerIOProcessor is an empty array, null or undefined. The default value
 of customAttributes is an object without properties. 
 
 ### Example
