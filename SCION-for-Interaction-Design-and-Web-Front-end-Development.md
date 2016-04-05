@@ -10,19 +10,19 @@ This state machine could be written in SCXML as follows:
 
 ```xml
 <scxml 
-xmlns="http://www.w3.org/2005/07/scxml"
-version="1.0"
-profile="ecmascript"
-initial="idle">
+  xmlns="http://www.w3.org/2005/07/scxml"
+  version="1.0"
+  profile="ecmascript"
+  initial="idle">
 
-<state id="idle">
-<transition event="mousedown" target="dragging"/>
-</state>
+  <state id="idle">
+    <transition event="mousedown" target="dragging"/>
+  </state>
 
-<state id="dragging">
-<transition event="mouseup" target="idle"/>
-<transition event="mousemove" target="dragging"/>
-</state>
+  <state id="dragging">
+    <transition event="mouseup" target="idle"/>
+    <transition event="mousemove" target="dragging"/>
+  </state>
 
 </scxml>
 ```
