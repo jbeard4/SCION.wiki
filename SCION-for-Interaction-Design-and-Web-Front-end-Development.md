@@ -1,4 +1,4 @@
-Let's start with the simple example of drag-and-drop behaviour in the browser. You can run this demo live [here](http://jbeard4.github.com/SCION/demos/drag-and-drop/drag-and-drop.html), or on jsfiddle [here](http://jsfiddle.net/jbeard4/mjm72/).
+Let's start with the simple example of drag-and-drop behaviour in the browser. You can run this demo live [here](http://jbeard4.github.com/SCION/demos/drag-and-drop/drag-and-drop.html).
 
 An entity that can be dragged has two states: idle and dragging. If the entity is in an idle state, and it receives a mousedown event, then it starts dragging. While dragging, if it receives a mousemove event, then it changes its position. Also while dragging, when it receives a mouseup event, it returns to the idle state.
 
@@ -54,7 +54,7 @@ One can add action code in order to script an HTML DOM element, so as to change 
     <state id="idle">
         <onentry>
             <script>
-                rectNode.textContent='idle';
+                rectNode.textContent = 'idle';
             </script>
         </onentry>
 
@@ -67,7 +67,7 @@ One can add action code in order to script an HTML DOM element, so as to change 
     <state id="dragging">
         <onentry>
             <script>
-                rectNode.textContent='dragging';
+                rectNode.textContent = 'dragging';
             </script>
         </onentry>
 
@@ -101,41 +101,54 @@ There are then **4 steps** that must be performed to go from an SCXML document t
 ```html
 <html>
     <head>
-        <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
-        <script src="http://cdnjs.cloudflare.com/ajax/libs/es5-shim/1.2.4/es5-shim.min.js"></script>
-        <script type="text/javascript" src="http://jbeard4.github.com/SCION/builds/latest/scion-min.js"></script>
-        <script>
-            $(document).ready(function(){
-                var rect = document.getElementById("rect");
+        <style type="text/css">
+            html, body {
+                height:100%;
+                margin: 0;
+                padding: 0;
+            }
 
-                //convert to model
-                scion.urlToModel("drag-and-drop.xml",function(err,model){
-
-                    if(err) throw err;
-
-                    //instantiate the interpreter
-                    var interpreter = new scion.SCXML(model);
-
-                    //start the interpreter
-                    interpreter.start();
-
-                    //send the init event
-                    interpreter.gen({name:"init",data:rect});
-
-                    function handleEvent(e){
-                        e.preventDefault();
-                        interpreter.gen({name : e.type,data: e});
-                    }
-
-                    //connect all relevant event listeners
-                    $(rect).mousedown(handleEvent);
-                    $(document.documentElement).bind("mouseup mousemove",handleEvent);
-                });
-            });
-        </script>
+            div#rect{ 
+                width:100px;
+                height:100px;
+                background-color:red;
+                border:2px solid black;
+                position:absolute;
+                left:0px;
+                top:0px;
+            }
+        </style>
+        <script type="text/javascript" src="https://cdn.rawgit.com/jbeard4/SCION/2.0.14/dist/scxml.js"></script>
     </head>
     <body>
         <div id="rect"/>
+        <script>
+          var rect = document.getElementById("rect");
+
+          scxml.urlToModel("drag-and-drop.xml",function(err,model){
+
+              if(err) throw err;
+
+              //instantiate the interpreter
+              var interpreter = new scxml.scion.Statechart(model);
+
+              //start the interpreter
+              interpreter.start();
+
+              //send the init event
+              interpreter.gen({name:"init",data:rect});
+
+              function handleEvent(e){
+                  e.preventDefault();
+                  interpreter.gen({name : e.type,data: e});
+              }
+
+              //connect all relevant event listeners
+              rect.addEventListener('mousedown',handleEvent);
+              document.documentElement.addEventListener("mouseup",handleEvent);
+              document.documentElement.addEventListener("mousemove",handleEvent);
+          });
+        </script>
     </body>
 </html>
 ```
