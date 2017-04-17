@@ -154,21 +154,8 @@ This would generate in the action code the following:
 ## Extend Runtime
 
 The above example references a platform-specific `http` variable. 
-The best approach to this is to extend platform.eval so that
-the HTTP module is exposed to the SCXML runtime:
-
-```javascript
-var vm = require('vm');
-var http = require('http');
-scxml.ext.platformModule.platform.module.eval = function(s){
-  return vm.runInNewContext(s,{
-    console : console,
-    http : http
-  });
-};
-```
-
-This capability currently exists in SCION.
+The best approach to this is to add the `http` module to the executionContext sandbox object
+argument passed to `model.prepare`.
 
 ## Packaging
 
