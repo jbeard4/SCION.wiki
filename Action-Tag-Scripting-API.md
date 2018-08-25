@@ -68,7 +68,7 @@ raise
 cancel
 ------
 
-`this.cancel(sendid : Number)`
+`this.cancel(sendid : String)`
 
 send
 ----
