@@ -10,7 +10,7 @@ The functionality provided by these tags can also be accessed programmatically v
 API
 ===
 
-assign
+`<assign>`
 ------
 
 You can assign to elements in the SCXML datamodel directly using JavaScript assignment expressions. This works pretty much as you would expect, for example:
@@ -32,12 +32,12 @@ You can assign to elements in the SCXML datamodel directly using JavaScript assi
 </scxml>
 ```
 
-if, elseif, else
+`<if>`, `<elseif>`, `<else>`
 ----------------
 
 Just use regular JavaScript `if`, `elseif`, `else` statements.
 
-foreach
+`<foreach>`
 -------
 
 Just use regular JavaScript functional array methods, e.g.
@@ -60,17 +60,17 @@ Just use regular JavaScript functional array methods, e.g.
 </scxml>
 ```
 
-raise
+`<raise>`
 -----
 
 `this.raise(eventName : String)`
 
-cancel
+`<cancel>`
 ------
 
-`this.cancel(sendid : String)`
+`this.cancel(sendid : Number)`
 
-send
+`<send>`
 ----
 
 ```javascript
@@ -95,6 +95,9 @@ SendOptions is an optional object of the form:
 	"sendId" :  String
 }
 ```
+
+`<invoke>`
+------
 
 `this.invoke(invokeObj : InvokeObj)`
 
