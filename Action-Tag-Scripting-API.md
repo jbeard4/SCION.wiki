@@ -95,3 +95,28 @@ SendOptions is an optional object of the form:
 	"sendId" :  String
 }
 ```
+
+`this.invoke(invokeObj : InvokeObj)`
+
+InvokeObj is an object which has the following properties:
+
+Required property:
+
+* id : String
+
+Required one of:
+
+* constructorFunction : a SCION ModelFactory
+* content : an SCXML document String
+* src: a string with a path to a URL of an SCXML document to execute
+
+Optional properties:
+
+* parentSession : a SCION Statechart instance that is the parent session. This is needed if you want to use `<send>` to communicate between parent and child sessions.
+* params : An object of key-value pairs of values to set in the invoked session's datamodel.
+* docUrl : The url of the invoked doc. This can be useful for source map support, if you are, for example, using the `content` property described above, and want the source map to be associated with a docUrl (e.g., so you can look up with Command+O in chrome dev tools).
+
+
+`this.cancelInvoke(invokeId : String)`
+
+Manually cancel the invoked sessesion specified by `invokeId`
