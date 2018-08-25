@@ -1,6 +1,8 @@
+**This documentation is deprecated, and no longer works with the latest version of SCION.**
+
 This document describes features of SCION that are not part of the SCXML specification. 
 
-**Note that this document refers to APIs which are valid for SCION v0.0.10, but which may change in a future release.**
+
 
 Concepts
 ========
@@ -147,4 +149,3 @@ scion.ext.actionCodeGeneratorModule.gen.actionTags[""].send = function(action){
 	//return javascript string
 };
 ```
-
